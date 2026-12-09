@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>C案 季節のサロン|MCreeR エムクレール</title>
+<link href="fonts/c.css" rel="stylesheet">
+<script src="photos.js"></script>
+<style>
+:root{
+  --hakuji:#FBFAF7; --line:#DAD5CC; --sumi:#2B2724; --mute:#625B55;
+  --season:#2F4A3A; /* ノエル:深い緑。季節ごとにこの1色だけ替える */
+  --it:"Cormorant Garamond",serif;
+  --sans:"Jost","Noto Sans JP",sans-serif;
+  --side:16px; --pad:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--hakuji);color:var(--sumi);font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.9;letter-spacing:.05em}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover;background:#ECE8E1}
+.it{font-family:var(--it);font-style:italic;font-weight:400;letter-spacing:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--side)}
+section{padding:var(--pad) 0}
+section[id]{scroll-margin-top:16px}
+.lab{font-size:15px;letter-spacing:.12em;margin-bottom:14px}
+.lab .it{font-size:22px;margin-right:12px;color:var(--mute)}
+h2{font-weight:400;font-size:26px;letter-spacing:.12em;line-height:1.5}
+.split{display:grid;grid-template-columns:1fr;gap:40px}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:14px max(var(--side),calc((100vw - 1200px)/2 + var(--side)))}
+.logo{font-family:"Jost",sans-serif;font-weight:300;font-size:18px;letter-spacing:.32em}
+header nav{display:none;gap:32px;font-size:14px;letter-spacing:.14em}
+.btn{display:inline-block;background:var(--season);color:var(--hakuji);font-size:14px;letter-spacing:.2em;padding:12px 26px;border:0;cursor:pointer;font-family:var(--sans)}
+
+/* 表紙 */
+.cover{padding:0}
+.cover .ph{aspect-ratio:4/5;max-height:64svh;width:100%}
+.cover .ph img{object-position:50% 45%}
+.cover .under{display:grid;grid-template-columns:1fr;gap:24px;padding-top:18px}
+.season{font-family:var(--it);font-style:italic;font-size:64px;line-height:.95;color:var(--season)}
+.cover small{display:block;font-size:14px;color:var(--mute);margin-top:6px;letter-spacing:.12em}
+.doors{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;border-top:1px solid var(--sumi)}
+.doors a{padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.doors a span{font-family:var(--it);font-style:italic;color:var(--mute);margin-right:10px}
+
+/* 今季のセットとお品書き */
+.price{font-family:"Jost";font-size:24px;font-weight:300;margin-top:4px}
+.saison p{font-size:15px;color:var(--mute);margin-top:12px}
+.carte ol{list-style:none;border-top:1px solid var(--sumi)}
+.carte li{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.carte li b{font-weight:300;font-family:"Jost"}
+.carte .n{font-size:13px;color:var(--mute);margin-top:12px}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:48px}
+.plates div{aspect-ratio:4/5}
+
+/* お席と営業日 */
+.seat{background:#F3F1EC}
+.seat dl{display:grid;grid-template-columns:6em 1fr;border-top:1px solid var(--sumi);margin:0 0 28px;font-size:15px}
+.seat dt,.seat dd{padding:12px 0;border-bottom:1px solid var(--line)}
+.seat dt{color:var(--mute)}
+.month table{width:100%;table-layout:fixed;border-collapse:collapse;font-family:"Jost";font-size:15px;text-align:left}
+.month th{font-weight:300;color:var(--mute);font-size:13px;letter-spacing:.2em;padding:6px 0;border-bottom:1px solid var(--sumi)}
+.month td{padding:10px 0 10px 2px;border-bottom:1px solid var(--line);vertical-align:top}
+.month td.off{color:#B3ABA0}
+.month td.off::after{content:"休";display:block;font-size:12px;font-family:"Noto Sans JP"}
+.month td small{display:block;font-size:12px;font-family:"Noto Sans JP"}
+.month .n{font-size:13px;color:var(--mute);margin-top:12px}
+
+/* お持ち帰り */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair div{aspect-ratio:4/5}
+.boutique p{font-size:15px}
+
+.acces dl{display:grid;grid-template-columns:7em 1fr;font-size:15px;border-top:1px solid var(--sumi)}
+.acces dt,.acces dd{padding:12px 0;border-bottom:1px solid var(--line)}
+.acces dt{color:var(--mute)}
+.acces{border-top:1px solid var(--line)}
+
+footer{padding:40px 0 96px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+footer .logo{color:var(--sumi);display:block;margin-bottom:8px}
+footer .links{display:flex;gap:20px;margin:12px 0}
+footer .sample{margin-top:18px}
+
+@media (min-width:900px){
+  :root{--side:48px; --pad:112px}
+  body{font-size:16px}
+  header{padding-top:20px;padding-bottom:20px}
+  header nav{display:flex}
+  h2{font-size:34px}
+  .cover .ph{aspect-ratio:auto;height:calc(100svh - 260px);min-height:420px;max-height:720px}
+  .cover .under{grid-template-columns:5fr 7fr;align-items:end;gap:48px;padding-top:24px}
+  .season{font-size:104px}
+  .doors{grid-template-columns:repeat(4,1fr)}
+  .split{grid-template-columns:1fr 1fr;gap:80px}
+  .saison .split{align-items:start}
+  .plates{grid-template-columns:repeat(4,1fr);gap:16px;margin-top:72px}
+  .boutique .split{grid-template-columns:5fr 7fr;align-items:center}
+  .pair{gap:16px}
+  .acces .split{grid-template-columns:5fr 7fr}
+  footer{padding:48px 0 40px}
+}
+/* 提案の場で使う切り替え(サイトの一部ではない) */
+.teian{position:fixed;right:12px;bottom:12px;z-index:99;display:flex;gap:2px;font:12px/1 "Noto Sans JP",system-ui,sans-serif;letter-spacing:.04em;background:rgba(40,38,36,.86);padding:4px;border-radius:2px}
+.teian a{color:#eee;padding:8px 10px;text-decoration:none;border:0}
+.teian a.on{background:#eee;color:#222}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">MCreeR</a>
+  <nav><a href="#seat">お席のご予約</a><a href="#saison">今季のセット</a><a href="#boutique">お持ち帰り</a><a href="#acces">お店</a></nav>
+  <a class="btn" href="#seat">ご予約</a>
+</header>
+
+<section class="cover" aria-label="今の季節">
+ <div class="wrap">
+  <div class="ph"><img data-k="c-cover" alt="アフタヌーンティーのセット(仮画像)"></div>
+  <div class="under">
+    <div><span class="season">Noël</span><small>今季の贅沢セット</small></div>
+    <nav class="doors" aria-label="入口">
+      <a href="#seat"><span>i.</span>お席のご予約</a>
+      <a href="#saison"><span>ii.</span>今季のセット</a>
+      <a href="#boutique"><span>iii.</span>お持ち帰り</a>
+      <a href="#acces"><span>iv.</span>お店</a>
+    </nav>
+  </div>
+ </div>
+</section>
+
+<section class="saison" id="saison" aria-label="今季のセットとお品書き">
+ <div class="wrap">
+  <div class="split">
+    <div>
+      <div class="lab"><span class="it">La saison</span>今季のセット</div>
+      <h2>贅沢セット</h2>
+      <div class="price">2,000円</div>
+      <p>アフタヌーンティー風でお出しします。</p>
+    </div>
+    <div class="carte">
+      <div class="lab">お品書き</div>
+      <ol>
+        <li>プチガトーセット<b>800円</b></li>
+        <li>ケーキセット<b>1,000円</b></li>
+        <li>マカロンセット<b>1,200円</b></li>
+        <li>バラチョコセット<b>1,500円</b></li>
+        <li>贅沢セット<b>2,000円</b></li>
+      </ol>
+      <p class="n">カフェラテは、セットの料金に100円を足してお選びいただけます。</p>
+    </div>
+  </div>
+  <div class="plates" aria-label="カフェのセットの写真">
+    <div><img data-k="c-rosechoco" alt="バラのチョコレート(仮画像)"></div>
+    <div><img data-k="c-cake" alt="ケーキと紅茶(仮画像)"></div>
+    <div><img data-k="c-macaron" alt="マカロンとカフェラテ(仮画像)"></div>
+    <div><img data-k="c-tea" alt="紅茶(仮画像)"></div>
+  </div>
+ </div>
+</section>
+
+<section class="seat" id="seat" aria-label="お席のご予約">
+ <div class="wrap split">
+  <div>
+    <div class="lab">お席</div>
+    <h2 style="margin-bottom:20px">お席のご予約</h2>
+    <dl>
+      <dt>営業</dt><dd>11:00 – 18:00</dd>
+      <dt>定休</dt><dd>月曜・火曜</dd>
+    </dl>
+    <a class="btn" href="#seat">お席を予約する</a>
+  </div>
+  <div class="month">
+    <div class="lab">12月の営業日</div>
+    <table>
+      <thead><tr><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>日</th></tr></thead>
+      <tbody>
+        <tr><td></td><td>1<small>13時〜</small></td><td>2</td><td>3</td><td>4</td><td class="off">5</td><td class="off">6</td></tr>
+        <tr><td class="off">7</td><td class="off">8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+        <tr><td class="off">14</td><td>15</td><td>16</td><td class="off">17</td><td>18</td><td>19</td><td>20</td></tr>
+        <tr><td class="off">21</td><td class="off">22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+        <tr><td class="off">28</td><td>29</td><td>30</td><td class="off">31</td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="n">お店がInstagramで出している12月の営業日(2026年11月30日の投稿)をそのまま入れています。</p>
+  </div>
+ </div>
+</section>
+
+<section class="boutique" id="boutique" aria-label="お持ち帰り">
+ <div class="wrap split">
+  <div>
+    <div class="lab">お持ち帰り</div>
+    <h2 style="margin-bottom:16px">店頭のお菓子</h2>
+    <p>クリスマスケーキは数量限定・ご予約制。アイシングクッキーと焼き菓子は店頭で。</p>
+  </div>
+  <div class="pair">
+    <div><img data-k="b-xmas" alt="クリスマスのアイシングクッキー(仮画像)"></div>
+    <div><img data-k="c-take" alt="焼き菓子(仮画像)"></div>
+  </div>
+ </div>
+</section>
+
+<section class="acces" id="acces" aria-label="お店">
+ <div class="wrap split">
+  <h2>お店</h2>
+  <dl>
+    <dt>店名</dt><dd>Sweets Shop MCreeR(エムクレール)</dd>
+    <dt>住所</dt><dd>名古屋市天白区一つ山2-1-1</dd>
+    <dt>営業</dt><dd>11:00 – 18:00</dd>
+    <dt>定休</dt><dd>月曜・火曜(ほかの曜日に休むときは、火曜に振替営業)</dd>
+    <dt>お問い合わせ</dt><dd><a href="https://www.instagram.com/mcreer.sweets/" style="border-bottom:1px solid var(--sumi)">Instagramのメッセージ</a></dd>
+  </dl>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <span class="logo">MCreeR</span>
+  名古屋市天白区一つ山2-1-1 / 11:00 – 18:00 / 定休 月・火
+  <div class="links"><a href="https://www.instagram.com/mcreer.sweets/">Instagram</a><a href="https://www.threads.com/@mcreer.sweets">Threads</a></div>
+  <div class="sample">ご提案用の見本です。写真はすべて仮のイメージです。</div>
+ </div>
+</footer>
+<nav class="teian" aria-label="ご提案の切り替え"><a href="index.html">表紙</a><a href="a.html">A案</a><a href="b.html">B案</a><a href="c.html" class="on">C案</a><a href="d.html">D案</a></nav>
+</body>
+</html>

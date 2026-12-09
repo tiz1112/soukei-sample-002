@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>D案 黒と金のメゾン|MCreeR エムクレール</title>
+<link href="fonts/d.css" rel="stylesheet">
+<script src="photos.js"></script>
+<style>
+/* D案:宝飾店の見せ方。黒い地にお菓子を1つずつ浮かべ、金の細い線だけで飾る。つくり手の手元を中ほどに */
+:root{
+  --kuro:#111014; --kuro2:#18171B; --zou:#ECE5D8; --dim:rgba(236,229,216,.66); --hair:rgba(236,229,216,.14);
+  --kin:#C8B184; --kin2:rgba(200,177,132,.55);
+  --bodoni:"Bodoni Moda",serif; --min:"Shippori Mincho",serif;
+  --side:24px; --pad:120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--kuro);color:var(--zou);font-family:var(--min);font-size:15px;line-height:2.1;letter-spacing:.12em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover;background:var(--kuro)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--side)}
+section{padding:var(--pad) 0}
+.bd{font-family:var(--bodoni);font-weight:400;letter-spacing:.02em}
+.bd.i{font-style:italic}
+.cap{font-family:var(--bodoni);font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--kin)}
+.rule{width:44px;height:1px;background:var(--kin);margin:26px auto}
+/* お菓子を黒に溶かす:写真のふちをぼかす */
+.float img{filter:brightness(.92);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+/* 額:写真の外にもう1本、金の細い線 */
+.frame{position:relative;margin:12px}
+.frame::after{content:"";position:absolute;inset:-12px;border:1px solid var(--kin2);pointer-events:none}
+
+header{position:absolute;top:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px var(--side)}
+header nav{display:none}
+header .logo{grid-column:2;text-align:center;line-height:1}
+header .logo b{display:block;font-family:var(--bodoni);font-weight:400;font-size:24px;letter-spacing:.3em;padding-left:.3em}
+header .logo span{display:block;margin-top:8px;font-size:9px}
+header .r{grid-column:3;justify-self:end;font-size:13px;letter-spacing:.2em;border-bottom:1px solid var(--kin2);padding-bottom:2px}
+
+/* 表紙:お菓子を1つ、宝石のように */
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px var(--side) 56px}
+.hero{background:#060607}
+/* 表紙のスライド:作品が1つずつ、ゆっくり入れ替わる */
+.slides{position:relative;width:min(76vw,calc(56svh * .8),480px);aspect-ratio:4/5}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.slide.on{opacity:1}
+.slide img{filter:contrast(1.22) brightness(.96);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%)}
+.names{position:relative;height:84px;width:100%}
+.names .nm{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.names .nm.on{opacity:1}
+.dots{display:flex;gap:10px;justify-content:center;margin-top:22px}
+.dots button{width:34px;height:24px;background:none;border:0;cursor:pointer;position:relative}
+.dots button::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--hair)}
+.dots button.on::after{background:var(--kin)}
+.dots button:focus-visible{outline:1px solid var(--kin);outline-offset:2px}
+/* ご注文の段の背景:つくり手の手元を、暗く薄く */
+.order{position:relative;overflow:hidden}
+.order > .wrap{position:relative;z-index:1}
+.order .bg{position:absolute;inset:-3%;z-index:0}
+.order .bg img{object-position:60% 55%;filter:grayscale(.55) brightness(.5) contrast(1.1) blur(1.5px);opacity:.32}
+.order .bg::after{content:"";position:absolute;inset:0;background:var(--kuro2);opacity:.3}
+.hero .name{margin-top:6px}
+.hero .name .bd{font-size:40px;line-height:1.1}
+.hero .name p{font-size:13px;color:var(--dim);margin-top:10px}
+.hero .down{width:1px;height:48px;background:var(--kin2);margin-top:36px}
+
+/* つくり手 */
+.maker .split{display:grid;grid-template-columns:1fr;gap:56px;align-items:center}
+.maker .ph{aspect-ratio:4/5;overflow:hidden}
+.maker .ph img{object-position:62% 60%;transform:scale(1.32);transform-origin:62% 62%;filter:brightness(.86) contrast(1.06)}
+.maker h2{font-weight:400;font-size:28px;letter-spacing:.24em;line-height:1.6;margin:18px 0 30px}
+.maker ul{list-style:none;border-top:1px solid var(--kin2)}
+.maker li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid var(--hair);font-size:17px}
+.maker li small{font-size:12px;color:var(--dim);white-space:nowrap}
+
+/* 作品:3つを同じ大きさで並べる */
+.col{text-align:center}
+.col .head{margin-bottom:64px}
+.col .head .bd{font-size:44px;line-height:1.1;display:block;margin-top:14px}
+.col .grid{display:grid;grid-template-columns:1fr;gap:72px}
+.col .ph{width:min(100%,420px);aspect-ratio:4/5;margin:0 auto}
+.col .t .bd{font-size:26px;display:block;line-height:1.2;margin-top:4px}
+.col .t small{font-size:13px;color:var(--dim)}
+
+/* ご注文 */
+.order{text-align:center;background:var(--kuro2)}
+.order .mono{width:84px;height:84px;margin:0 auto 34px;border:1px solid var(--kin2);border-radius:50%;display:grid;place-items:center;font-family:var(--bodoni);font-style:italic;font-size:40px;color:var(--kin);line-height:1}
+.order p{font-size:19px;letter-spacing:.16em;line-height:2.1;word-break:keep-all}
+.btn{display:inline-block;margin-top:40px;border:1px solid var(--kin);color:var(--kin);padding:15px 46px;font-size:14px;letter-spacing:.32em;transition:background .4s,color .4s}
+.btn:hover{background:var(--kin);color:var(--kuro)}
+
+/* お店 */
+.shop .split{display:grid;grid-template-columns:1fr;gap:64px;align-items:center}
+.shop .ph{aspect-ratio:4/5;overflow:hidden}
+.shop dl{display:grid;grid-template-columns:5.5em 1fr;font-size:15px;border-top:1px solid var(--kin2);margin-top:28px}
+.shop dt,.shop dd{padding:15px 0;border-bottom:1px solid var(--hair)}
+.shop dt{color:var(--dim)}
+
+footer{text-align:center;padding:72px 0 110px;border-top:1px solid var(--hair);font-size:12px;color:var(--dim)}
+footer .logo{font-family:var(--bodoni);font-size:22px;letter-spacing:.3em;color:var(--zou);display:block;margin-bottom:14px}
+footer .links{display:flex;justify-content:center;gap:28px;margin:16px 0 22px}
+footer .links a{border-bottom:1px solid var(--hair)}
+
+/* ゆっくり現れる */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1.4s ease,transform 1.4s ease}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+@media (min-width:900px){
+  :root{--side:56px; --pad:170px}
+  body{font-size:16px}
+  header{padding:30px max(var(--side),calc((100vw - 1160px)/2 + var(--side)))}
+  header nav{display:flex;gap:34px;font-size:13px;letter-spacing:.2em}
+  header .logo b{font-size:30px}
+  header .logo span{font-size:10px}
+  .hero{padding-top:140px}
+  .slides{width:min(calc(60svh * .8),500px)}
+  .hero .name .bd{font-size:48px}
+  .names{height:100px}
+  .maker .split{grid-template-columns:1fr 1fr;gap:120px}
+  .maker h2{font-size:34px}
+  .maker li{font-size:20px}
+  .col .head .bd{font-size:60px}
+  .col .grid{grid-template-columns:repeat(3,1fr);gap:56px}
+  .order p{font-size:24px}
+  .shop .split{grid-template-columns:1fr 1fr;gap:120px}
+  footer{padding:80px 0 56px}
+}
+
+/* 提案の場で使う切り替え(サイトの一部ではない) */
+.teian{position:fixed;right:12px;bottom:12px;z-index:99;display:flex;gap:2px;font:12px/1 "Noto Sans JP",system-ui,sans-serif;letter-spacing:.04em;background:rgba(40,38,36,.86);padding:4px;border-radius:2px}
+.teian a{color:#eee;padding:8px 10px;text-decoration:none;border:0}
+.teian a.on{background:#eee;color:#222}
+</style>
+</head>
+<body>
+
+<header>
+  <nav><a href="#collection">作品</a><a href="#maker">つくり手</a><a href="#shop">お店</a></nav>
+  <a class="logo" href="#"><b>MCreeR</b><span class="cap">Pâtisserie · Nagoya</span></a>
+  <a class="r" href="#order">ご相談</a>
+</header>
+
+<section class="hero" aria-label="表紙">
+  <div class="slides" aria-live="polite">
+    <div class="slide on"><img data-k="a-fleurs" alt="バラを描いたアイシングクッキー(仮画像)"></div>
+    <div class="slide"><img data-k="a-rose" alt="バラをのせたケーキ(仮画像)"></div>
+    <div class="slide"><img data-k="a-noel" alt="クリスマスのアイシングクッキー(仮画像)"></div>
+    <div class="slide"><img data-k="a-animaux" alt="くまのアイシングクッキー(仮画像)"></div>
+  </div>
+  <div class="names name">
+    <div class="nm on"><div class="bd i">Fleurs</div><p>花のアイシングクッキー</p></div>
+    <div class="nm"><div class="bd i">Rose</div><p>バラをのせたケーキ</p></div>
+    <div class="nm"><div class="bd i">Noël</div><p>クリスマスのアイシングクッキー</p></div>
+    <div class="nm"><div class="bd i">Animaux</div><p>くまのアイシングクッキー</p></div>
+  </div>
+  <div class="dots" role="group" aria-label="作品の切り替え">
+    <button class="on" aria-label="Fleurs"></button><button aria-label="Rose"></button><button aria-label="Noël"></button><button aria-label="Animaux"></button>
+  </div>
+</section>
+
+<section class="maker" id="maker" aria-label="つくり手">
+ <div class="wrap split">
+  <div class="frame rv"><div class="ph"><img data-k="a-hero" alt="アイシングを絞るつくり手の手元(仮画像)"></div></div>
+  <div class="rv">
+    <div class="cap">La pâtissière</div>
+    <h2>つくり手</h2>
+    <ul>
+      <li>ala 認定講師講座<small>資格取得</small></li>
+      <li>jsa 認定講師講座<small>資格取得</small></li>
+      <li>ポーセラーツ<small>インストラクター</small></li>
+    </ul>
+  </div>
+ </div>
+</section>
+
+<section class="col" id="collection" aria-label="作品">
+ <div class="wrap">
+  <div class="head rv"><div class="cap">Collection</div><span class="bd i">Créations</span></div>
+  <div class="grid">
+    <div class="rv"><div class="ph float"><img data-k="a-rose" alt=""></div><div class="t"><span class="bd i">Rose</span><small>バラをのせたケーキ</small></div></div>
+    <div class="rv"><div class="ph float"><img data-k="a-noel" alt=""></div><div class="t"><span class="bd i">Noël</span><small>クリスマスのアイシングクッキー</small></div></div>
+    <div class="rv"><div class="ph float"><img data-k="a-animaux" alt=""></div><div class="t"><span class="bd i">Animaux</span><small>くまのアイシングクッキー</small></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="order" id="order" aria-label="ご注文">
+ <div class="bg" aria-hidden="true"><img data-k="a-hero" alt=""></div>
+ <div class="wrap rv">
+  <div class="mono">M</div>
+  <div class="cap">Sur commande</div>
+  <div class="rule"></div>
+  <p>ご注文のご相談は、<wbr>Instagramの<wbr>メッセージで<wbr>受けています。</p>
+  <a class="btn" href="https://www.instagram.com/mcreer.sweets/">相談する</a>
+ </div>
+</section>
+
+<section class="shop" id="shop" aria-label="お店">
+ <div class="wrap split">
+  <div class="frame rv"><div class="ph"><img data-k="a-shop" alt="夜のショーケース(仮画像)"></div></div>
+  <div class="rv">
+    <div class="cap">La boutique</div>
+    <dl>
+      <dt>店名</dt><dd>Sweets Shop MCreeR(エムクレール)</dd>
+      <dt>住所</dt><dd>名古屋市天白区一つ山2-1-1</dd>
+      <dt>営業</dt><dd>11:00 – 18:00</dd>
+      <dt>定休</dt><dd>月曜・火曜(ほかの曜日に休むときは、火曜に振替営業)</dd>
+      <dt>カフェ</dt><dd>プチガトーセット 800円 から、贅沢セット 2,000円 まで</dd>
+    </dl>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <span class="logo">MCreeR</span>
+  名古屋市天白区一つ山2-1-1 / 11:00 – 18:00 / 定休 月・火
+  <div class="links"><a href="https://www.instagram.com/mcreer.sweets/">Instagram</a><a href="https://www.threads.com/@mcreer.sweets">Threads</a></div>
+  ご提案用の見本です。写真はすべて仮のイメージです。
+ </div>
+</footer>
+<nav class="teian" aria-label="ご提案の切り替え"><a href="index.html">表紙</a><a href="a.html">A案</a><a href="b.html">B案</a><a href="c.html">C案</a><a href="d.html" class="on">D案</a></nav>
+<script>
+{
+  const sl = document.querySelectorAll('.slide'), nm = document.querySelectorAll('.names .nm'), dt = document.querySelectorAll('.dots button');
+  let cur = 0, timer = null;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(i) {
+    [sl, nm, dt].forEach(function (g) { g[cur].classList.remove('on'); g[i].classList.add('on'); });
+    cur = i;
+  }
+  function start() { if (!still) timer = setInterval(function () { show((cur + 1) % sl.length); }, 5200); }
+  dt.forEach(function (b, i) { b.addEventListener('click', function () { clearInterval(timer); show(i); start(); }); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      clearInterval(timer); show((cur + (e.key === 'ArrowRight' ? 1 : sl.length - 1)) % sl.length); start();
+    }
+  });
+  start();
+}
+{
+  const els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else { els.forEach(function (el) { el.classList.add('on'); }); }
+}
+</script>
+</body>
+</html>

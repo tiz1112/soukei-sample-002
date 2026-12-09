@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A案 アトリエの静けさ|MCreeR エムクレール</title>
+<link href="fonts/a.css" rel="stylesheet">
+<script src="photos.js"></script>
+<style>
+:root{
+  --kuro:#111111; --kinari:#EDE6DA; --dim:rgba(237,230,218,.72); --hair:rgba(237,230,218,.2);
+  --serif:"Cormorant Garamond",serif; --mincho:"Shippori Mincho",serif;
+  --side:20px; --band:80px; --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--kuro);color:var(--kinari);font-family:var(--mincho);font-size:15px;line-height:1.95;letter-spacing:.06em}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover;background:#1c1b19}
+.fr{font-family:var(--serif);font-weight:300;letter-spacing:.04em}
+.fr.i{font-style:italic}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--side)}
+
+/* 上の案内 */
+.info{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 max(var(--side),calc((100vw - 1200px)/2 + var(--side)));font-size:12px;letter-spacing:.12em;color:var(--dim);background:var(--kuro)}
+.info .logo{font-family:var(--serif);font-size:19px;letter-spacing:.22em;color:var(--kinari)}
+.info .meta .long{display:none}
+
+/* 表紙 */
+.cover{padding-top:56px}
+.cover .ph{position:relative;aspect-ratio:4/5;max-height:calc(100svh - 56px - 170px);width:100%;overflow:hidden}
+.cover .ph img{position:absolute;inset:0}
+.cover .side{padding:22px var(--side) 0}
+.cover .name{display:none}
+.cover ul{list-style:none}
+.cover li{border-bottom:1px solid var(--hair)}
+.cover li a{display:flex;align-items:baseline;justify-content:space-between;padding:8px 0}
+.cover li .fr{font-size:28px;line-height:1.3}
+.cover li .jp{font-size:13px;color:var(--dim)}
+
+.h{display:flex;align-items:baseline;gap:16px;margin-bottom:32px}
+.h .fr{font-size:34px;line-height:1.2}
+.h .jp{font-size:13px;color:var(--dim)}
+section.band{padding:var(--band) 0}
+.band + .band{border-top:1px solid var(--hair)}
+
+/* 作品:同じ大きさで並べる */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px 14px}
+.piece .ph{aspect-ratio:4/5;overflow:hidden}
+.piece .t{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--hair);padding-top:10px;margin-top:12px}
+.piece .t .fr{font-size:22px;line-height:1.3}
+.piece .t span:last-child{font-size:13px;color:var(--dim)}
+
+/* つくり手とご注文 */
+.two{display:grid;grid-template-columns:1fr;gap:56px}
+.maker ul{list-style:none;border-top:1px solid var(--hair)}
+.maker li{padding:12px 0;border-bottom:1px solid var(--hair)}
+.commande .lead{font-size:16px}
+.commande .go{display:inline-block;margin-top:28px;border:1px solid var(--kinari);padding:12px 28px;font-size:14px;letter-spacing:.2em}
+
+/* お店 */
+.acces .row{display:grid;grid-template-columns:1fr;gap:32px}
+.acces .ph{aspect-ratio:4/5}
+.acces dl{display:grid;grid-template-columns:5.5em 1fr;font-size:15px;border-top:1px solid var(--hair)}
+.acces dt,.acces dd{padding:12px 0;border-bottom:1px solid var(--hair)}
+.acces dt{color:var(--dim)}
+
+footer{padding:40px 0 96px;font-size:12px;color:var(--dim);border-top:1px solid var(--hair)}
+footer .links{display:flex;gap:20px;margin:10px 0 16px}
+footer .links a{border-bottom:1px solid var(--hair)}
+
+@media (min-width:900px){
+  :root{--side:48px; --band:120px}
+  body{font-size:16px}
+  .info{height:64px}
+  .info .meta .long{display:inline}
+  /* 表紙:左に名前と目次、右に大きな写真。上下の端をそろえる */
+  .cover{padding-top:64px;display:grid;grid-template-columns:5fr 7fr;grid-template-rows:minmax(0,1fr);height:100svh;min-height:640px}
+  .cover .side{order:-1;display:flex;flex-direction:column;justify-content:space-between;padding:56px 56px 56px max(var(--side),calc((100vw - 1200px)/2 + var(--side)))}
+  .cover .name{display:block}
+  .cover .name .fr{font-size:76px;line-height:1;letter-spacing:.08em}
+  .cover .name p{margin-top:20px;font-size:15px;color:var(--dim)}
+  .cover .ph{aspect-ratio:auto;max-height:none;height:auto}
+  .cover li a{padding:12px 0}
+  .cover li .fr{font-size:44px}
+  .h .fr{font-size:48px}
+  .h{margin-bottom:48px}
+  .grid{grid-template-columns:1fr 1fr;gap:64px 48px}
+  .creations .wrap{max-width:1096px}
+  .piece .t{flex-direction:row;justify-content:space-between;align-items:baseline}
+  .piece .t .fr{font-size:26px}
+  .two{grid-template-columns:1fr 1fr;gap:96px}
+  .acces .row{grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  footer{padding:48px 0 40px}
+}
+
+/* 提案の場で使う切り替え(サイトの一部ではない) */
+.teian{position:fixed;right:12px;bottom:12px;z-index:99;display:flex;gap:2px;font:12px/1 "Noto Sans JP",system-ui,sans-serif;letter-spacing:.04em;background:rgba(40,38,36,.86);padding:4px;border-radius:2px}
+.teian a{color:#eee;padding:8px 10px;text-decoration:none;border:0}
+.teian a.on{background:#eee;color:#222}
+</style>
+</head>
+<body>
+
+<div class="info">
+  <a class="logo" href="#">MCreeR</a>
+  <span class="meta">11–18時 / 月・火 定休<span class="long"> / 名古屋市天白区一つ山</span></span>
+  <a href="#commande">ご相談</a>
+</div>
+
+<section class="cover" aria-label="表紙">
+  <div class="ph"><img data-k="a-hero" alt="アイシングを絞る手元(仮画像)"></div>
+  <div class="side">
+    <div class="name"><div class="fr">MCreeR</div><p>名古屋市天白区一つ山の、アイシングクッキーとケーキの店</p></div>
+    <ul>
+      <li><a href="#creations"><span class="fr i">Créations</span><span class="jp">作品</span></a></li>
+      <li><a href="#commande"><span class="fr i">Sur commande</span><span class="jp">ご注文</span></a></li>
+      <li><a href="#acces"><span class="fr i">Accès</span><span class="jp">お店</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band creations" id="creations" aria-label="作品">
+ <div class="wrap">
+  <div class="h"><span class="fr i">Créations</span><span class="jp">作品</span></div>
+  <div class="grid">
+   <div class="piece"><div class="ph"><img data-k="a-fleurs" alt=""></div><div class="t"><span class="fr i">Fleurs</span><span>花のアイシングクッキー</span></div></div>
+   <div class="piece"><div class="ph"><img data-k="a-animaux" alt=""></div><div class="t"><span class="fr i">Animaux</span><span>くまのアイシングクッキー</span></div></div>
+   <div class="piece"><div class="ph"><img data-k="a-noel" alt=""></div><div class="t"><span class="fr i">Noël</span><span>クリスマスのアイシングクッキー</span></div></div>
+   <div class="piece"><div class="ph"><img data-k="a-rose" alt=""></div><div class="t"><span class="fr i">Rose</span><span>バラをのせたケーキ</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="commande" aria-label="つくり手とご注文">
+ <div class="wrap two">
+  <div class="maker">
+    <div class="h"><span class="fr i">La pâtissière</span><span class="jp">つくり手</span></div>
+    <ul><li>ala 認定講師講座 資格取得</li><li>jsa 認定講師講座 資格取得</li><li>ポーセラーツ インストラクター</li></ul>
+  </div>
+  <div class="commande">
+    <div class="h"><span class="fr i">Sur commande</span><span class="jp">ご注文</span></div>
+    <p class="lead">ご注文のご相談は、Instagramのメッセージで受けています。</p>
+    <a class="go" href="https://www.instagram.com/mcreer.sweets/">相談する</a>
+  </div>
+ </div>
+</section>
+
+<section class="band acces" id="acces" aria-label="お店">
+ <div class="wrap">
+  <div class="h"><span class="fr i">Accès</span><span class="jp">お店</span></div>
+  <div class="row">
+    <div class="ph"><img data-k="a-shop" alt="ショーケース(仮画像)"></div>
+    <dl>
+      <dt>店名</dt><dd>Sweets Shop MCreeR(エムクレール)</dd>
+      <dt>住所</dt><dd>名古屋市天白区一つ山2-1-1</dd>
+      <dt>営業</dt><dd>11:00 – 18:00</dd>
+      <dt>定休</dt><dd>月曜・火曜(ほかの曜日に休むときは、火曜に振替営業)</dd>
+      <dt>カフェ</dt><dd>プチガトーセット 800円 から、贅沢セット 2,000円 まで</dd>
+    </dl>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">
+  MCreeR 名古屋市天白区一つ山2-1-1
+  <div class="links"><a href="https://www.instagram.com/mcreer.sweets/">Instagram</a><a href="https://www.threads.com/@mcreer.sweets">Threads</a></div>
+  ご提案用の見本です。写真はすべて仮のイメージです。
+</div></footer>
+
+<nav class="teian" aria-label="ご提案の切り替え"><a href="index.html">表紙</a><a href="a.html" class="on">A案</a><a href="b.html">B案</a><a href="c.html">C案</a><a href="d.html">D案</a></nav>
+</body>
+</html>
